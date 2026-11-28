@@ -5,6 +5,8 @@ const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  poweredByHeader: false,
+  allowedDevOrigins: ["*.e2b.app"],
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [

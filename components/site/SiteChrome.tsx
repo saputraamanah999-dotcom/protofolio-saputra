@@ -38,6 +38,7 @@ export function SiteChrome() {
         locale={locale}
         locales={[...routing.locales]}
         onLocaleChange={(next) => router.replace(pathname, { locale: next })}
+        onSearch={() => document.dispatchEvent(new Event("open-palette"))}
       />
       <GlassTabBar items={tabs} />
     </>

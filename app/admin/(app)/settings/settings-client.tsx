@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Save, Loader2 } from "lucide-react";
 import { GlassSurface, GlassButton, GlassInput, GlassTextarea, GlassSwitch, GlassTabs, toast } from "@/components/glass";
 import { PageHeader } from "@/components/admin/ui";
+import { PushManager } from "@/components/admin/PushManager";
 import { saveSiteSettings, saveThemeSettings, saveNotifPrefs } from "@/lib/admin/actions";
 
 /** Pengaturan: situs, theme editor, fitur, notifikasi. */
@@ -157,7 +158,8 @@ export function SettingsClient({ site, theme, prefs }: { site: Record<string, un
 
       {tab === "notif" && (
         <GlassSurface className="p-5 sm:p-6">
-          <div className="flex flex-col gap-4">
+          <PushManager />
+          <div className="mt-4 flex flex-col gap-4">
             <GlassSwitch checked={Boolean(p.email_on_message)}
               onChange={(b) => setP({ ...p, email_on_message: b })} label="Email saat ada pesan baru" />
             <GlassSwitch checked={Boolean(p.email_on_guestbook)}

@@ -107,4 +107,29 @@ Catatan keputusan teknis yang diambil tanpa bertanya (sesuai mandat prompt).
 35. **CV via `/api/cv/download`** (redirect + counter admin) agar statistik
     unduhan akurat; QR kontak berisi vCard langsung (bisa dipindai offline).
 
+## Fase 5 — PWA, Push, Palette, Polish
+
+36. **Service worker kustom** (bukan next-pwa/Serwist): navigasi
+    network-first + halaman offline, gambar & `_next/static` cache-first,
+    API/admin selalu network. SW didaftarkan produksi saja.
+37. **Ikon PWA generatif** (AI 1024px → Pillow resize): 192/512, maskable
+    dengan konten 72%, apple-touch 180, favicon ICO multi-size.
+38. **Web Push via `web-push` + VAPID**: subscription per perangkat,
+    pengiriman hormati preferensi + DND (WITA), subscription basi (410/404)
+    auto-soft-delete. Guestbook dipindah ke `/api/guestbook` agar bisa push.
+39. **Command palette `cmdk`**: Cmd/Ctrl+K + tombol ⌘K di navbar (desktop)
+    & ikon cari (mobile); cari proyek/tulisan dari DB; aksi tema, bahasa,
+    salin email, unduh CV, admin. z-index 80 (di atas nav 70).
+40. **Theme editor kini teraplikasi**: aksen/blur/saturasi/mode/custom CSS
+    dari DB disuntik sebagai CSS variables di layout; mode default
+    diteruskan ke `next-themes`.
+41. **SEO**: metadata dinamis per locale (OG, Twitter, canonical, hreflang),
+    `sitemap.ts` (statis + proyek + blog × 2 locale), `robots.ts` (blokir
+    /admin & /api).
+42. **i18n penuh**: audit 30 komponen — satu-satunya string hardcoded
+    ("Lewati" di Intro) diperbaiki; format jam WITA numerik (netral locale).
+43. **Lighthouse tanpa browser**: sandbox tak punya Chrome, jadi optimasi
+    manual — SW no-cache, ikon immutable, `poweredByHeader` mati, AVIF/WebP,
+    ISR, metadata lengkap. Pengukuran riil di Fase 6 via Vercel/Pagespeed.
+
 ## (Fase berikutnya dicatat di bawah ini saat dikerjakan)

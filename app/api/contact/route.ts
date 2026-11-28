@@ -4,6 +4,7 @@ import { createHash } from "crypto";
 import { createClient } from "@/lib/supabase/server";
 import { rateLimit, clientIp } from "@/lib/rate-limit";
 import { verifyTurnstile } from "@/lib/turnstile";
+import { sendPushToAdmins } from "@/lib/push";
 
 const bodySchema = z.object({
   name: z.string().min(2).max(100),
@@ -41,6 +42,15 @@ export async function POST(req: Request) {
       user_agent: req.headers.get("user-agent")?.slice(0, 300) ?? null,
     });
     if (error) throw error;
+
+    // Push ke perangkat admin (hormati DND; gagal push tidak menggagalkan kirim)
+    await sendPushToAdmins({
+      title: "Pesan baru",
+      body: `${name.trim()}: ${subject.trim() || message.trim()}`,
+      url: "/admin/messages",
+      tag: "message",
+      type: "message",
+    });
 
     // Notifikasi in-app admin dibuat otomatis via trigger DB.
     // Email via Resend di-fase-4 (butuh RESEND_API_KEY); coba kirim bila ada.

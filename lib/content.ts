@@ -4,11 +4,13 @@ import { fallbackContent } from "./fallback";
 import type {
   BlogPost, Certificate, Education, Experience, GalleryItem, GuestbookEntry,
   Profile, Project, Service, SiteSettings, Skill, SkillCategory, SocialLink, Testimonial,
+  ThemeSettings,
 } from "./fields";
 
 export type {
   BlogPost, Certificate, Education, Experience, GalleryItem, GuestbookEntry,
   Profile, Project, Service, SiteSettings, Skill, SkillCategory, SocialLink, Testimonial,
+  ThemeSettings,
 };
 
 type TableName = keyof Database["public"]["Tables"];
@@ -57,6 +59,15 @@ export async function getSiteSettings(): Promise<SiteSettings> {
     supabase.from("site_settings").select("*").eq("id", "main").single()
   );
   return data ?? fallbackContent.site_settings;
+}
+
+export async function getThemeSettings(): Promise<ThemeSettings> {
+  const supabase = createStaticClient();
+  if (!supabase) return fallbackContent.theme_settings;
+  const data = await safeQuery<ThemeSettings>(async () =>
+    supabase.from("theme_settings").select("*").eq("id", "main").single()
+  );
+  return data ?? fallbackContent.theme_settings;
 }
 
 export async function getProjects(): Promise<Project[]> {

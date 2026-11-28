@@ -348,3 +348,35 @@ body {
 }
 .reduce-transparency .glass::before,
 .reduce-transparency .glass::after { display: none !important; }
+
+/* ─── cmdk (command palette) ───────────────────────────────── */
+.cmdk-group [cmdk-group-heading] {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.45;
+  padding: 10px 12px 4px;
+}
+.cmdk-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 9px 12px;
+  border-radius: 14px;
+  cursor: pointer;
+  color: var(--ink);
+}
+.cmdk-item svg {
+  flex-shrink: 0;
+  opacity: 0.55;
+}
+.cmdk-item[data-selected="true"] {
+  background: rgb(124 58 237 / 0.14);
+}
+.cmdk-item[data-selected="true"] svg {
+  opacity: 1;
+  color: var(--color-accent-2);
+}

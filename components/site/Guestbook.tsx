@@ -21,8 +21,6 @@ const schema = z.object({
 });
 type Form = z.infer<typeof schema>;
 
-const COLORS = ["#7c3aed", "#14b8a6", "#f59e0b", "#fb7185", "#4f46e5", "#10b981"];
-
 /** Guestbook realtime: pesan baru (yang disetujui) muncul tanpa refresh. */
 export function Guestbook({ initial, enabled = true }: { initial: GuestbookEntry[]; enabled?: boolean }) {
   const locale = useLocale() as "id" | "en";
@@ -61,10 +59,6 @@ export function Guestbook({ initial, enabled = true }: { initial: GuestbookEntry
 
   const onSubmit = async (f: Form) => {
     if (f.company) return; // honeypot kena — diam-diam abaikan
-    if (!isSupabaseConfigured()) {
-      toast.error(locale === "id" ? "Belum terhubung" : "Not connected");
-      return;
-    }
     try {
       const last = Number(localStorage.getItem("gb-last") ?? 0);
       if (Date.now() - last < 60_000) {
@@ -74,14 +68,12 @@ export function Guestbook({ initial, enabled = true }: { initial: GuestbookEntry
     } catch {}
     setSending(true);
     try {
-      const supabase = createClient();
-      const { error } = await supabase.from("guestbook").insert({
-        name: f.name.trim(),
-        message: f.message.trim(),
-        website: f.website?.trim() || null,
-        avatar_color: COLORS[Math.floor(Math.random() * COLORS.length)],
+      const res = await fetch("/api/guestbook", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: f.name.trim(), message: f.message.trim(), website: f.website ?? "", company: "" }),
       });
-      if (error) throw error;
+      if (!res.ok) throw new Error("send failed");
       try {
         localStorage.setItem("gb-last", String(Date.now()));
       } catch {}

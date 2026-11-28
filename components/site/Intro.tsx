@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { useLocale } from "next-intl";
 import { prefersReducedMotion } from "@/lib/device";
 
 const NAME = "I Komang Edi Saputra";

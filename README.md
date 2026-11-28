@@ -54,7 +54,7 @@ Keputusan teknis: lihat `DECISIONS.md`.
 - [x] Fase 2 — Supabase: skema, RLS, storage, realtime, seed
 - [x] Fase 3 — Website publik semua section + intro + animasi
 - [x] Fase 4 — Admin: auth 2-lapis, dashboard realtime + grafik, CRUD generik 12 tabel, media library, inbox pesan, moderasi guestbook, pengaturan + theme editor, audit log, backup JSON/CSV
-- [ ] Fase 5 — PWA, push notification, i18n EN penuh, command palette, polish & Lighthouse ≥95
+- [x] Fase 5 — PWA (manifest, ikon, SW, offline, install prompt), push VAPID + DND, command palette Cmd+K, theme teraplikasi, SEO (sitemap/robots/OG), i18n penuh, easter egg Konami
 - [ ] Fase 6 — Testing, CI, docs, deploy Vercel
 
 ## Admin pertama (sekali saja)

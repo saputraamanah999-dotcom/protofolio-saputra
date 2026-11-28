@@ -18,6 +18,7 @@ type Service = Tables<"services">;
 type BlogPost = Tables<"blog_posts">;
 type SocialLink = Tables<"social_links">;
 type SiteSettings = Tables<"site_settings">;
+type ThemeSettings = Tables<"theme_settings">;
 
 const skill_categories: SkillCategory[] = [
   { ...base, id: "fb-cat-fe", name_id: "Frontend", name_en: "Frontend", icon: "monitor", sort_order: 1 },
@@ -168,7 +169,15 @@ const site_settings: SiteSettings = {
   created_at: now, updated_at: now,
 };
 
+const theme_settings: ThemeSettings = {
+  id: "main",
+  accent_1: "#4f46e5", accent_2: "#7c3aed", accent_3: "#14b8a6", accent_4: "#fb7185",
+  glass_blur: 24, glass_opacity: 0.6, glass_saturate: 180,
+  default_mode: "system", reduce_transparency: false, custom_css: null,
+  created_at: now, updated_at: now,
+};
+
 export const fallbackContent = {
   profiles, projects, skills, skill_categories, services,
-  blog_posts, social_links, site_settings,
+  blog_posts, social_links, site_settings, theme_settings,
 };

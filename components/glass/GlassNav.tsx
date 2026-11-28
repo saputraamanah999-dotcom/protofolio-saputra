@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, ArrowUpRight } from "lucide-react";
+import { Menu, ArrowUpRight, Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "./ThemeToggle";
 import { GlassButton } from "./GlassButton";
@@ -22,10 +22,11 @@ interface GlassNavProps {
   onLocaleChange?: (locale: string) => void;
   locale?: string;
   locales?: string[];
+  onSearch?: () => void;
 }
 
 /** Floating glass capsule navbar (Dynamic-Island-like), compacts on scroll. */
-export function GlassNav({ links, ctaLabel, ctaHref, brand, onLocaleChange, locale, locales }: GlassNavProps) {
+export function GlassNav({ links, ctaLabel, ctaHref, brand, onLocaleChange, locale, locales, onSearch }: GlassNavProps) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
@@ -114,6 +115,17 @@ export function GlassNav({ links, ctaLabel, ctaHref, brand, onLocaleChange, loca
                   ))}
                 </div>
               )}
+              {onSearch && (
+                <button
+                  type="button"
+                  onClick={onSearch}
+                  aria-label="Cari (Ctrl+K)"
+                  className="haptic flex h-10 items-center gap-1.5 rounded-full border border-white/30 bg-[rgba(255,255,255,0.25)] px-3 text-[var(--ink-muted)] dark:bg-[rgba(255,255,255,0.08)]"
+                >
+                  <Search size={16} />
+                  <kbd className="type-caption rounded-md bg-black/8 px-1.5 py-0.5 font-mono dark:bg-white/12">⌘K</kbd>
+                </button>
+              )}
               <ThemeToggle />
               <Link href={ctaHref}>
                 <GlassButton size="sm" shine={false}>
@@ -123,8 +135,18 @@ export function GlassNav({ links, ctaLabel, ctaHref, brand, onLocaleChange, loca
               </Link>
             </div>
 
-            {/* mobile: theme + burger */}
+            {/* mobile: search + theme + burger */}
             <div className="flex items-center gap-2 lg:hidden">
+              {onSearch && (
+                <button
+                  type="button"
+                  onClick={onSearch}
+                  aria-label="Cari"
+                  className="haptic grid h-10 w-10 place-items-center rounded-full border border-white/30 bg-[rgba(255,255,255,0.25)] dark:bg-[rgba(255,255,255,0.08)]"
+                >
+                  <Search size={17} />
+                </button>
+              )}
               <ThemeToggle />
               <button
                 type="button"

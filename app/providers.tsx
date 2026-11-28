@@ -17,7 +17,7 @@ function DeviceEffects() {
   return null;
 }
 
-export function Providers({ children }: { children: React.ReactNode }) {
+export function Providers({ children, defaultTheme = "system" }: { children: React.ReactNode; defaultTheme?: "system" | "light" | "dark" }) {
   const [client] = useState(
     () =>
       new QueryClient({
