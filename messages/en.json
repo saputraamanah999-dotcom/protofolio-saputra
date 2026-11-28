@@ -1,0 +1,23 @@
+{
+  "brand": "Saputra",
+  "nav": {
+    "about": "About",
+    "projects": "Work",
+    "experience": "Experience",
+    "blog": "Notes",
+    "contact": "Contact",
+    "cta": "Hire Me"
+  },
+  "home": {
+    "available": "Available for work",
+    "role": "Full-Stack Developer & Creative Developer",
+    "tagline": "I build fast, beautiful, meaningful web apps — from Denpasar, Bali to the world.",
+    "ctaWork": "View Work",
+    "ctaContact": "Contact Me",
+    "scroll": "Scroll down"
+  },
+  "showcase": {
+    "title": "Liquid Glass UI Kit",
+    "subtitle": "Portfolio design system — layered glass, soft light, and springy iOS motion."
+  }
+}
