@@ -11,6 +11,7 @@ import { GlassSurface, GlassButton, GlassInput, GlassTextarea, toast } from "@/c
 import { Reveal } from "@/components/motion/Reveal";
 import { SectionHeading } from "./SectionHeading";
 import { WitaClock } from "./WitaClock";
+import { ContactQR } from "./ContactQR";
 import type { Profile, SocialLink } from "@/lib/fields";
 
 const schema = z.object({
@@ -139,6 +140,7 @@ export function Contact({ profile, socials }: { profile: Profile; socials: Socia
                   </GlassButton>
                 </a>
               )}
+              <ContactQR profile={profile} />
             </div>
             <div className="mt-auto pt-6">
               <p className="type-footnote text-[var(--ink-muted)]">

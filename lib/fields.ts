@@ -20,6 +20,10 @@ export type SiteSettings = Tables<"site_settings">;
 export type ThemeSettings = Tables<"theme_settings">;
 export type Message = Tables<"messages">;
 export type Notification = Tables<"notifications">;
+export type NotificationPrefs = Tables<"notification_prefs">;
+export type MediaItem = Tables<"media_library">;
+type AuditLog = Tables<"audit_logs">;
+export type { AuditLog };
 
 /** Ambil field bilingual: obj.title_id / obj.title_en. */
 export function pick(obj: object, base: string, locale: Locale): string {

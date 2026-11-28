@@ -58,4 +58,53 @@ Catatan keputusan teknis yang diambil tanpa bertanya (sesuai mandat prompt).
     operasi DB lewat connector; kode aplikasi memanggil Supabase saat runtime
     (browser/Vercel) dengan fallback gracious bila DB tak terjangkau.
 
+## Fase 3 — Website publik (2026-11-28)
+
+19. **Data layer `lib/content.ts` + fallback lokal** — semua fetch server dibungkus
+    try/catch; bila DB tak terjangkau (build offline/sandbox), halaman tetap
+    render dari `lib/fallback.ts` (cermin seed). Section tanpa data (pengalaman,
+    testimoni, sertifikat, galeri) tidak render sama sekali — tanpa placeholder.
+20. **`lib/fields.ts` client-safe** — `pick`/`pickList`/tipe baris dipisah dari
+    fetcher server agar Client Component tak mengimpor `next/headers`.
+21. **Klien statis cookie-less** (`lib/supabase/static.ts`, timeout fetch 8 dtk)
+    untuk semua baca publik + `generateStaticParams`; klien `server.ts`
+    (cookies) hanya untuk API route & area admin terautentikasi.
+22. **Supabase JS 2.119**: `GenericTable` baru menuntut `Row: Record<string,
+    unknown>` — semua interface Row diberi index signature `[key: string]:
+    unknown`, dan tiap tabel punya `Relationships: []`.
+23. **Scroll storytelling pakai Motion `useScroll`** (timeline, progress bar) —
+    GSAP tetap terinstal untuk kebutuhan sinematik lanjutan bila diperlukan.
+24. **Turnstile opsional**: dirender hanya bila `NEXT_PUBLIC_TURNSTILE_SITE_KEY`
+    ada; verifikasi server di-skip bila secret belum diset (dev). Honeypot +
+    rate limit per-IP selalu aktif.
+25. **Cover generatif, bukan stok**: proyek/galeri tanpa foto memakai gradient
+    art + inisial; foto portrait memakai kartu monogram holo sampai foto asli
+    diunggah via admin.
+26. **Markdown aman**: `react-markdown` tanpa `rehype-raw` (raw HTML tidak
+    dirender) + komponen gaya kaca custom.
+
+## Fase 4 — Admin Panel
+
+27. **Admin guard dua lapis**: `middleware.ts` cek sesi + `admin_users`
+    (redirect ke `/admin/login?next=`), lalu layout `(app)` verifikasi ulang
+    via `getAdmin()`. Defense in depth — satu lapis jebol, satu masih jaga.
+28. **Login dwibahasa password + magic link** dengan cooldown kirim ulang
+    60 detik, audit tiap login (IP + user-agent), dan idle-logout 30 menit.
+29. **CRUD 100% generik via `RESOURCES` config**: 1 file config per 12 tabel
+    melahirkan list + editor otomatis (12 tipe field, bilingual tabs,
+    drag-reorder, bulk action, sampah 30 hari, duplikat, hard-delete owner).
+30. **Upload client-side**: kompres WebP 2400px via `browser-image-compression`
+    SEBELUM ke Storage — hemat bandwidth & biaya Supabase.
+31. **Hapus media aman**: dicek ke 4 tabel pemakai (cover proyek/galeri/blog,
+    galeri proyek) sebelum boleh dihapus; file Storage ikut dibersihkan.
+32. **Dashboard realtime murni Supabase Realtime**: online-now (heartbeat),
+    feed aktivitas, badge inbox — tanpa websocket custom.
+33. **Grafik `recharts`** (area, donat, bar) — cukup ringan untuk halaman
+    admin (146 kB, tidak membebani publik).
+34. **Link privat klien `?client=TOKEN`**: token auto-generate saat proyek
+    dibuat; halaman draft + `noindex`; banner pratinjau privat. Trade-off:
+    halaman proyek menjadi dinamis (tak lagi SSG).
+35. **CV via `/api/cv/download`** (redirect + counter admin) agar statistik
+    unduhan akurat; QR kontak berisi vCard langsung (bisa dipindai offline).
+
 ## (Fase berikutnya dicatat di bawah ini saat dikerjakan)

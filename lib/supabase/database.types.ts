@@ -247,6 +247,20 @@ export interface AuditLogsRow {
   is_published: boolean; sort_order: number; deleted_at: string | null;
 }
 
+export interface NotificationPrefsRow {
+  [key: string]: unknown;
+  id: string;
+  email_on_message: boolean;
+  email_on_guestbook: boolean;
+  push_on_message: boolean;
+  push_on_guestbook: boolean;
+  dnd_enabled: boolean;
+  dnd_start: string;
+  dnd_end: string;
+  created_at: string;
+  updated_at: string;
+}
+
 export interface Database {
   public: {
     Tables: {
@@ -386,6 +400,12 @@ export interface Database {
         Row: NotificationsRow;
         Insert: Partial<NotificationsRow>;
         Update: Partial<NotificationsRow>;
+        Relationships: [];
+      };
+      notification_prefs: {
+        Row: NotificationPrefsRow;
+        Insert: Partial<NotificationPrefsRow>;
+        Update: Partial<NotificationPrefsRow>;
         Relationships: [];
       };
       push_subscriptions: {

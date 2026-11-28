@@ -20,8 +20,43 @@ export async function updateSession(request: NextRequest) {
     },
   });
 
-  // Penting: jangan tulis kode di antara createServerClient dan getUser —
-  // getUser me-refresh token bila kedaluwarsa.
   await supabase.auth.getUser();
   return response;
+}
+
+/**
+ * Guard /admin: harus login + terdaftar di admin_users.
+ * Mengembalikan redirect atau null (lolos).
+ */
+export async function guardAdmin(request: NextRequest): Promise<NextResponse | null> {
+  const { pathname } = request.nextUrl;
+  if (pathname === "/admin/login" || pathname === "/admin/callback") return null;
+
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const loginUrl = new URL("/admin/login", request.url);
+  if (!url || !anon) {
+    loginUrl.searchParams.set("error", "config");
+    return NextResponse.redirect(loginUrl);
+  }
+
+  const supabase = createServerClient(url, anon, {
+    cookies: { getAll: () => request.cookies.getAll() },
+  });
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) {
+    loginUrl.searchParams.set("next", pathname);
+    return NextResponse.redirect(loginUrl);
+  }
+  const { data: admin } = await supabase
+    .from("admin_users")
+    .select("id")
+    .eq("user_id", user.id)
+    .single();
+  if (!admin) {
+    await supabase.auth.signOut();
+    loginUrl.searchParams.set("error", "forbidden");
+    return NextResponse.redirect(loginUrl);
+  }
+  return null;
 }

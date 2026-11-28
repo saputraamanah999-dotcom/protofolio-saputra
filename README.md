@@ -51,8 +51,19 @@ Keputusan teknis: lihat `DECISIONS.md`.
 ## Status Fase
 
 - [x] Fase 1 — Setup, design tokens, komponen `Glass*`, showcase
-- [ ] Fase 2 — Supabase: skema, RLS, storage, realtime, seed
-- [ ] Fase 3 — Website publik semua section + intro + animasi
-- [ ] Fase 4 — Admin: auth, dashboard realtime, CRUD, media, notifikasi
-- [ ] Fase 5 — PWA, push, i18n konten, SEO, command palette, easter egg
-- [ ] Fase 6 — Optimasi, testing, dokumentasi, deploy Vercel
+- [x] Fase 2 — Supabase: skema, RLS, storage, realtime, seed
+- [x] Fase 3 — Website publik semua section + intro + animasi
+- [x] Fase 4 — Admin: auth 2-lapis, dashboard realtime + grafik, CRUD generik 12 tabel, media library, inbox pesan, moderasi guestbook, pengaturan + theme editor, audit log, backup JSON/CSV
+- [ ] Fase 5 — PWA, push notification, i18n EN penuh, command palette, polish & Lighthouse ≥95
+- [ ] Fase 6 — Testing, CI, docs, deploy Vercel
+
+## Admin pertama (sekali saja)
+
+1. Buka Supabase Dashboard → Authentication → Add user → Create new user
+   (isi email + password, centang Auto Confirm User).
+2. SQL Editor → jalankan (ganti email + pilih role `owner`):
+   ```sql
+   insert into public.admin_users (user_id, email, role)
+   select id, email, 'owner' from auth.users where email = 'kamu@email.com';
+   ```
+3. Buka `/admin` → login dengan email+password tersebut.

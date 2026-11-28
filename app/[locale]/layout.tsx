@@ -8,6 +8,8 @@ import { routing } from "@/i18n/routing";
 import { Providers } from "../providers";
 import { MeshBackground, LiquidFilterDefs } from "@/components/glass";
 import { SiteChrome } from "@/components/site/SiteChrome";
+import { CustomCursor } from "@/components/site/CustomCursor";
+import { getSiteSettings } from "@/lib/content";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -43,6 +45,7 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
+  const settings = await getSiteSettings().catch(() => null);
 
   return (
     <html lang={locale} suppressHydrationWarning>
@@ -51,6 +54,7 @@ export default async function LocaleLayout({
           <Providers>
             <LiquidFilterDefs />
             <MeshBackground />
+            <CustomCursor enabled={settings?.feature_cursor !== false} />
             <SiteChrome />
             <main className="relative min-h-dvh">{children}</main>
           </Providers>

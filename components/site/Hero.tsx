@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { motion } from "framer-motion";
-import { ArrowRight, ArrowDown } from "lucide-react";
+import { ArrowRight, ArrowDown, FileDown } from "lucide-react";
 import { GlassSurface, GlassButton } from "@/components/glass";
 import { Link } from "@/i18n/navigation";
 import { Magnetic } from "@/components/motion/Magnetic";

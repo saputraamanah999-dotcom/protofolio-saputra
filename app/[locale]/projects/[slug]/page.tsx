@@ -36,16 +36,37 @@ export async function generateMetadata(
   };
 }
 
-/** Halaman studi kasus: masalah → proses → hasil. */
+/** Halaman studi kasus: masalah → proses → hasil. Mendukung link privat ?client=. */
 export default async function ProjectDetailPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string; slug: string }>;
+  searchParams?: Promise<{ client?: string }>;
 }) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
   const loc = locale as Locale;
-  const project = await getProjectBySlug(slug);
+  const sp = searchParams ? await searchParams : {};
+  const clientToken = sp.client ?? null;
+
+  let project = await getProjectBySlug(slug);
+  // Link privat: proyek draft bisa dibuka dengan token ?client= yang cocok
+  if (!project && clientToken) {
+    try {
+      const supabase = createStaticClient();
+      if (supabase) {
+        const { data } = await supabase
+          .from("projects")
+          .select("*")
+          .eq("slug", slug)
+          .eq("client_token", clientToken)
+          .is("deleted_at", null)
+          .single();
+        if (data) project = data;
+      }
+    } catch {}
+  }
   if (!project) notFound();
 
   const [profile, socials, all] = await Promise.all([getProfile(), getSocialLinks(), getProjects()]);
@@ -90,6 +111,14 @@ export default async function ProjectDetailPage({
             {loc === "id" ? "Semua proyek" : "All projects"}
           </Link>
         </Reveal>
+
+        {!project.is_published && (
+          <div className="glass mt-4 rounded-2xl border-amber-400/40 bg-amber-500/10 p-4">
+            <p className="type-subhead font-bold text-amber-700 dark:text-amber-300">
+              {loc === "id" ? "Pratinjau privat — halaman ini belum dipublikasikan. Mohon jangan sebarkan link ini." : "Private preview — this page is not published yet. Please do not share this link."}
+            </p>
+          </div>
+        )}
 
         <Reveal index={1}>
           <div className="mt-4 flex items-center gap-2">
