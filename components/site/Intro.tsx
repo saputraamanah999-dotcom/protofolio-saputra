@@ -12,6 +12,7 @@ const NAME = "I Komang Edi Saputra";
  * transisi keluar ala kaca menyatu. Sekali per sesi + tombol Skip.
  */
 export function Intro({ enabled = true }: { enabled?: boolean }) {
+  const locale = useLocale();
   const [show, setShow] = useState(false);
   const [count, setCount] = useState(0);
   const blobRef = useRef<HTMLDivElement>(null);
@@ -120,7 +121,7 @@ export function Intro({ enabled = true }: { enabled?: boolean }) {
             onClick={finish}
             className="type-subhead absolute bottom-8 rounded-full border border-white/40 bg-white/30 px-6 py-2.5 font-semibold [-webkit-backdrop-filter:blur(12px)] [backdrop-filter:blur(12px)] transition hover:bg-white/50 dark:bg-white/10"
           >
-            Lewati
+            {locale === "id" ? "Lewati" : "Skip"}
           </button>
         </motion.div>
       )}

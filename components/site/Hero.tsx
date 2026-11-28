@@ -95,6 +95,17 @@ export function Hero({ profile }: { profile: Profile }) {
                 </GlassButton>
               </Link>
             </Magnetic>
+            {profile.resume_url && (
+              <a
+                href="/api/cv/download"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="type-subhead inline-flex items-center gap-1.5 font-semibold text-violet-600 underline-offset-4 hover:underline dark:text-violet-300"
+              >
+                <FileDown size={16} />
+                {locale === "id" ? "Unduh CV" : "Download CV"}
+              </a>
+            )}
           </motion.div>
 
           <motion.p

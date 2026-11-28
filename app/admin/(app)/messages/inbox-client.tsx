@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Star, Archive, Trash2, Reply, CheckCheck, Search, X } from "lucide-react";
+import { Star, Archive, Reply, CheckCheck, Search, X } from "lucide-react";
 import {
   GlassSurface, GlassButton, GlassTabs, GlassSheet, toast,
 } from "@/components/glass";

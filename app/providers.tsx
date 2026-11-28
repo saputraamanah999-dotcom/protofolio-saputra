@@ -27,7 +27,7 @@ export function Providers({ children, defaultTheme = "system" }: { children: Rea
       })
   );
   return (
-    <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+    <ThemeProvider attribute="class" defaultTheme={defaultTheme} enableSystem>
       <QueryClientProvider client={client}>
         <DeviceEffects />
         <SmoothScroll />

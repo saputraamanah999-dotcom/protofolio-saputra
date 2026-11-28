@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import imageCompression from "browser-image-compression";
 import { Upload, X, Loader2, Trash2, Plus, Inbox } from "lucide-react";
-import { GlassSurface, GlassButton, GlassInput, GlassTextarea, GlassTabs, toast } from "@/components/glass";
+import { GlassSurface, GlassButton, GlassTextarea, GlassTabs, toast } from "@/components/glass";
 import { Markdown } from "@/components/site/Markdown";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";

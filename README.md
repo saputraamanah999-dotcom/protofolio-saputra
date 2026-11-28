@@ -67,3 +67,29 @@ Keputusan teknis: lihat `DECISIONS.md`.
    select id, email, 'owner' from auth.users where email = 'kamu@email.com';
    ```
 3. Buka `/admin` → login dengan email+password tersebut.
+
+## Environment variables
+
+| Nama | Wajib | Keterangan |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | Ya | URL proyek Supabase |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Ya | Anon key Supabase |
+| `SUPABASE_SERVICE_ROLE_KEY` | Ya | Service role (server saja: view counter, push, unsubscribe) |
+| `SUPABASE_PROJECT_ID` | Tidak | Untuk `npm run db:types` |
+| `NEXT_PUBLIC_SITE_URL` | Ya | URL produksi (canonical, OG, sitemap) |
+| `NEXT_PUBLIC_VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` / `VAPID_SUBJECT` | Push | Hasil `web-push generate-vapid-keys` |
+| `RESEND_API_KEY` / `RESEND_FROM` / `ADMIN_NOTIFY_EMAIL` | Tidak | Email notifikasi pesan masuk |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` | Tidak | Captcha form kontak (disarankan produksi) |
+
+## Deploy ke Vercel
+
+1. Import repo GitHub → framework Next.js (otomatis).
+2. Isi semua env **wajib** di atas (production + preview).
+3. Deploy → catat URL produksi → set `NEXT_PUBLIC_SITE_URL` → redeploy.
+4. Supabase Dashboard → Authentication → URL Configuration:
+   Site URL + Redirect URLs diisi URL produksi (untuk magic link admin).
+5. (Opsional) Tambah domain sendiri di Vercel → update `NEXT_PUBLIC_SITE_URL`
+   + redirect URLs Supabase.
+
+CI (`.github/workflows/ci.yml`) otomatis jalan tiap push/PR: typecheck →
+lint → unit test → build → e2e smoke (Playwright + Chromium).

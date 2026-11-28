@@ -108,6 +108,7 @@ export const RESOURCES: Record<string, ResourceConfig> = {
     ],
     fields: [
       { name: "name", label: "Nama", type: "text", required: true },
+      { name: "category_id", label: "Kategori", type: "select", dynamicOptions: "skill_categories" },
       { name: "level", label: "Level (0–100)", type: "number", min: 0, max: 100, required: true },
       { name: "icon", label: "Ikon (nama lucide)", type: "text", placeholder: "atom" },
       { name: "color", label: "Warna", type: "color" },

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import imageCompression from "browser-image-compression";
 import { Upload, Loader2, Trash2 } from "lucide-react";
@@ -21,7 +21,7 @@ export function ProjectImagesManager({ projectId }: { projectId: string }) {
   const [busy, setBusy] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const reload = async () => {
+  const reload = useCallback(async () => {
     if (!isSupabaseConfigured()) return;
     const supabase = createClient();
     const { data } = await supabase
@@ -31,11 +31,11 @@ export function ProjectImagesManager({ projectId }: { projectId: string }) {
       .is("deleted_at", null)
       .order("sort_order");
     if (data) setImages(data as Img[]);
-  };
+  }, [projectId]);
 
   useEffect(() => {
     reload();
-  }, [projectId]);
+  }, [reload]);
 
   const upload = async (files: FileList | null) => {
     if (!files || files.length === 0 || !isSupabaseConfigured()) return;
