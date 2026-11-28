@@ -33,4 +33,29 @@ Catatan keputusan teknis yang diambil tanpa bertanya (sesuai mandat prompt).
 11. **Hero Fase 1 memakai monogram kaca** — foto portrait asli belum tersedia;
     diganti kartu holo "IES" + tilt 3D (bukan gambar stok palsu). Foto asli masuk di Fase 3.
 
+## Fase 2 — Supabase (2026-11-28)
+
+12. **Project baru `protofolio-saputra`** (ref `fuqezijxiqzxmumpepwv`, region
+    `ap-southeast-1`/Singapura — terdekat ke Bali) di plan free, dibuat via
+    Supabase connector. Dua project lama berstatus INACTIVE tidak disentuh.
+13. **25 tabel + RLS di semua tabel**, 8 file migrasi di `supabase/migrations/`
+    yang semuanya sudah teraplikasi & terverifikasi (counts, policies, buckets,
+    publication). Fungsi `is_admin()` SECURITY DEFINER dibuat setelah tabel
+    `admin_users` (body SQL divalidasi saat CREATE).
+14. **RLS teruji sebagai `anon`**: baca 3 proyek publik, 0 pesan, 0 admin_users.
+    Guestbook default `is_published=false` (moderasi admin). Proyek
+    `is_private=true` dikecualikan dari baca publik walau published.
+15. **Seed jujur**: profil, skills (12), layanan (3), proyek contoh realistis (3),
+    1 tulisan blog — published. Pengalaman/pendidikan/sertifikat/testimoni
+    DIBIARKAN KOSONG (tidak ada karier palsu); social link non-GitHub sebagai
+    draft unpublished. Semua bisa dilengkapi pemilik via admin (Fase 4).
+16. **Tipe TS ditulis manual** (`lib/supabase/database.types.ts`) mengikuti skema
+    persis — CLI `supabase gen types` butuh login interaktif; regenerasi via
+    `npm run db:types` kapan saja.
+17. **Middleware gabungan**: refresh sesi Supabase untuk semua rute (termasuk
+    `/admin`), next-intl hanya untuk area publik.
+18. **Sandbox tanpa akses langsung ke Supabase** (allowlist outbound) — semua
+    operasi DB lewat connector; kode aplikasi memanggil Supabase saat runtime
+    (browser/Vercel) dengan fallback gracious bila DB tak terjangkau.
+
 ## (Fase berikutnya dicatat di bawah ini saat dikerjakan)
