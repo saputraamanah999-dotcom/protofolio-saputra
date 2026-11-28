@@ -1,0 +1,23 @@
+{
+  "brand": "Saputra",
+  "nav": {
+    "about": "Tentang",
+    "projects": "Karya",
+    "experience": "Pengalaman",
+    "blog": "Catatan",
+    "contact": "Kontak",
+    "cta": "Hubungi Saya"
+  },
+  "home": {
+    "available": "Siap menerima proyek",
+    "role": "Full-Stack Developer & Creative Developer",
+    "tagline": "Saya membangun aplikasi web yang cepat, cantik, dan bermakna — dari Denpasar, Bali untuk dunia.",
+    "ctaWork": "Lihat Karya",
+    "ctaContact": "Hubungi Saya",
+    "scroll": "Gulir ke bawah"
+  },
+  "showcase": {
+    "title": "Liquid Glass UI Kit",
+    "subtitle": "Sistem desain portofolio — kaca berlapis, cahaya lembut, dan gerak pegas ala iOS."
+  }
+}
