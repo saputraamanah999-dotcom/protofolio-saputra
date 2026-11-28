@@ -132,4 +132,29 @@ Catatan keputusan teknis yang diambil tanpa bertanya (sesuai mandat prompt).
     manual — SW no-cache, ikon immutable, `poweredByHeader` mati, AVIF/WebP,
     ISR, metadata lengkap. Pengukuran riil di Fase 6 via Vercel/Pagespeed.
 
-## (Fase berikutnya dicatat di bawah ini saat dikerjakan)
+## Fase 6 — Testing, CI, Deploy
+
+44. **Diagnosis "login tapi bukan admin"**: RLS terbukti benar (simulasi
+    JWT role authenticated → `rows_visible: 1`, `is_admin: true`).
+    Penyebabnya sandbox tak bisa menjangkau Supabase (curl `000`, egress
+    dibatasi) sehingga guard server-side selalu gagal. Solusi: deploy ke
+    Vercel — di sana server↔Supabase normal dan login admin berfungsi.
+45. **Testing**: vitest untuk fungsi murni (15 tes: `cn`, `clamp`, `pick`,
+    `pickList`, `rateLimit`, `clientIp`); Playwright 5 skenario asap
+    (beranda, EN, aset/PWA, guard admin, validasi API) di CI melawan
+    `next start`.
+46. **CI 3 jobs**: check (tsc + lint + unit) → build → e2e. Build tahan
+    tanpa kredensial Supabase (konten fallback).
+47. **Deploy via connector**: proyek `protofolio-saputra` dibuat dengan
+    repo GitHub + 7 env; deployment pertama dari branch arena otomatis
+    PROMOTED production (`protofolio-saputra.vercel.app`). Catatan:
+    connector menonaktifkan auto-deploy git (`createDeployments: disabled`)
+    — merge ke main TIDAK otomatis deploy sampai user mengaktifkannya di
+    dashboard (atau redeploy manual).
+48. **Pelajaran tooling**: beberapa `edit_file` paralel ke file yang SAMA
+    diam-diam hilang (last-write-wins) — tertangkap oleh lint/tsc dan
+    diperbaiki (link CV Hero, locale Intro, defaultTheme providers,
+    category skill, import dashboard). Pola aman: edit sekuensial per file.
+    Bonus: `eslint.config` kini mengabaikan `.next/` (sumber 492 error palsu).
+49. **Supabase auth config produksi**: `site_url` + redirect allow-list
+    di-set ke domain Vercel via connector agar magic link admin valid.

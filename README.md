@@ -55,7 +55,11 @@ Keputusan teknis: lihat `DECISIONS.md`.
 - [x] Fase 3 — Website publik semua section + intro + animasi
 - [x] Fase 4 — Admin: auth 2-lapis, dashboard realtime + grafik, CRUD generik 12 tabel, media library, inbox pesan, moderasi guestbook, pengaturan + theme editor, audit log, backup JSON/CSV
 - [x] Fase 5 — PWA (manifest, ikon, SW, offline, install prompt), push VAPID + DND, command palette Cmd+K, theme teraplikasi, SEO (sitemap/robots/OG), i18n penuh, easter egg Konami
-- [ ] Fase 6 — Testing, CI, docs, deploy Vercel
+- [x] Fase 6 — Testing (15 unit + 5 e2e), CI 3-jobs, docs, deploy Vercel produksi
+
+## Live
+
+🌐 **https://protofolio-saputra.vercel.app** · Admin: `/admin`
 
 ## Admin pertama (sekali saja)
 
